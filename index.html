@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karls Mathe-Trainer - Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            max-width: 450px;
+            width: 100%;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-header {
+            background: linear-gradient(135deg, #0066CC 0%, #001E44 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .login-header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .login-header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .login-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .login-body {
+            padding: 40px 30px;
+        }
+
+        .welcome-text {
+            text-align: center;
+            color: #001E44;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #001E44;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #0066CC;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #001E44;
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            background: #0066CC;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #0052a3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 102, 204, 0.3);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .error-message {
+            background: #fee;
+            border: 2px solid #e74c3c;
+            color: #c0392b;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .success-message {
+            background: #d4edda;
+            border: 2px solid #27ae60;
+            color: #155724;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .info-box {
+            background: #e8f4f8;
+            border-left: 4px solid #0066CC;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 25px;
+            font-size: 0.9em;
+            color: #001E44;
+        }
+
+        @media (max-width: 480px) {
+            .login-header h1 {
+                font-size: 1.6em;
+            }
+
+            .login-header .subtitle {
+                font-size: 1em;
+            }
+
+            .login-body {
+                padding: 30px 20px;
+            }
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #0066CC;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <div class="login-icon">🔒</div>
+            <h1>Karls Mathe-Trainer</h1>
+            <p class="subtitle">Zins- und Zinseszinsrechnung</p>
+        </div>
+
+        <div class="login-body">
+            <p class="welcome-text">Willkommen! Bitte melde dich an, um zu starten.</p>
+
+            <div class="error-message" id="errorMessage">
+                ❌ Falsches Passwort. Bitte versuche es erneut.
+            </div>
+
+            <div class="success-message" id="successMessage">
+                ✅ Anmeldung erfolgreich! Du wirst weitergeleitet...
+            </div>
+
+            <form id="loginForm" onsubmit="return false;">
+                <div class="form-group">
+                    <label for="password">Passwort</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        placeholder="Passwort eingeben"
+                        autocomplete="off"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="login-btn" id="loginBtn">
+                    Anmelden
+                </button>
+            </form>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p style="margin-top: 10px; color: #0066CC;">Einen Moment...</p>
+            </div>
+
+            <div class="info-box">
+                💡 <strong>Tipp:</strong> Nach der Anmeldung bleibst du 7 Tage angemeldet.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Konfiguration
+        const CORRECT_PASSWORD = 'karl2024'; // ⚠️ WICHTIG: Hier das gewünschte Passwort eintragen!
+        const SESSION_DURATION = 7 * 24 * 60 * 60 * 1000; // 7 Tage in Millisekunden
+        const TRAINER_PAGE = 'trainer.html'; // Die Seite mit dem Lernprogramm
+
+        // Beim Laden prüfen, ob bereits eingeloggt
+        window.addEventListener('DOMContentLoaded', function() {
+            checkExistingSession();
+        });
+
+        // Session prüfen
+        function checkExistingSession() {
+            const sessionData = localStorage.getItem('karlMathSession');
+            
+            if (sessionData) {
+                try {
+                    const data = JSON.parse(sessionData);
+                    const now = new Date().getTime();
+                    
+                    // Prüfen ob Session noch gültig ist
+                    if (data.expiry && now < data.expiry) {
+                        // Session ist noch gültig - automatisch weiterleiten
+                        window.location.href = TRAINER_PAGE;
+                        return;
+                    } else {
+                        // Session abgelaufen - löschen
+                        localStorage.removeItem('karlMathSession');
+                    }
+                } catch (e) {
+                    // Fehlerhafte Daten - löschen
+                    localStorage.removeItem('karlMathSession');
+                }
+            }
+        }
+
+        // Login-Formular
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            login();
+        });
+
+        // Enter-Taste im Passwortfeld
+        document.getElementById('password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                login();
+            }
+        });
+
+        // Login-Funktion
+        function login() {
+            const passwordInput = document.getElementById('password');
+            const password = passwordInput.value;
+            const errorMsg = document.getElementById('errorMessage');
+            const successMsg = document.getElementById('successMessage');
+            const loginBtn = document.getElementById('loginBtn');
+            const loading = document.getElementById('loading');
+
+            // Fehlermeldung ausblenden
+            errorMsg.classList.remove('show');
+            successMsg.classList.remove('show');
+
+            // Leeres Passwort prüfen
+            if (!password) {
+                showError();
+                return;
+            }
+
+            // Button deaktivieren und Loading anzeigen
+            loginBtn.disabled = true;
+            loading.classList.add('show');
+
+            // Simuliere kurze Verzögerung für bessere UX
+            setTimeout(function() {
+                // Passwort prüfen
+                if (password === CORRECT_PASSWORD) {
+                    // Erfolg!
+                    successMsg.classList.add('show');
+                    
+                    // Session speichern
+                    const expiry = new Date().getTime() + SESSION_DURATION;
+                    const sessionData = {
+                        authenticated: true,
+                        expiry: expiry,
+                        loginTime: new Date().toISOString()
+                    };
+                    localStorage.setItem('karlMathSession', JSON.stringify(sessionData));
+
+                    // Nach kurzer Verzögerung weiterleiten
+                    setTimeout(function() {
+                        window.location.href = TRAINER_PAGE;
+                    }, 1000);
+
+                } else {
+                    // Falsches Passwort
+                    loading.classList.remove('show');
+                    loginBtn.disabled = false;
+                    showError();
+                    passwordInput.value = '';
+                    passwordInput.focus();
+                }
+            }, 800);
+        }
+
+        function showError() {
+            const errorMsg = document.getElementById('errorMessage');
+            errorMsg.classList.add('show');
+            
+            // Fehler nach 3 Sekunden ausblenden
+            setTimeout(function() {
+                errorMsg.classList.remove('show');
+            }, 3000);
+        }
+
+        // Passwort-Sichtbarkeit (optional)
+        document.getElementById('password').addEventListener('input', function() {
+            const errorMsg = document.getElementById('errorMessage');
+            if (errorMsg.classList.contains('show')) {
+                errorMsg.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
